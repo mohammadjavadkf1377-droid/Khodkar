@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>توکن‌های معتبر BSC</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+</head>
+<body>
+  <h2>✅ لیست توکن‌های معتبر</h2>
+  <ul id="tokenList"></ul>
+
+  <script>
+    const query = `
+    {
+      tokens(first: 10, orderBy: tradeVolumeUSD, orderDirection: desc) {
+        id
+        name
+        symbol
+        totalLiquidity
+      }
+    }`;
+
+    fetch("https://api.thegraph.com/subgraphs/name/pancakeswap/exchange-v2", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ query })
+    })
+    .then(res => res.json())
+    .then(data => {
+      const tokens = data.data.tokens;
+      const list = document.getElementById("tokenList");
+      tokens.forEach(t => {
+        const item = document.createElement("li");
+        item.textContent = `✅ ${t.symbol} - نقدینگی: ${parseFloat(t.totalLiquidity).toFixed(2)}`;
+        list.appendChild(item);
+      });
+    });
+  </script>
+</body>
+</html>
